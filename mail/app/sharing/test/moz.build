@@ -10,11 +10,16 @@ Program("ThunderbirdShareTests")
 # NOTE: SOURCES is strictly sorted; ../ entries sort before same-directory names.
 SOURCES += [
     "../TBShareEmlBuilder.mm",
+    "../TBShareItemCollector.mm",
     "TBShareTestMain.mm",
     "TestEmlBuilder.mm",
+    "TestTBShareItemCollector.mm",
 ]
 
 LOCAL_INCLUDES += [".."]
+
+# ARC for the same reason as the parent directory (block lifetimes).
+CMMFLAGS += ["-fobjc-arc"]
 
 OS_LIBS += [
     "-framework AppKit",
