@@ -10,6 +10,7 @@ FINAL_TARGET = "dist/package/ThunderbirdShare-bin"
 Program("ThunderbirdShare")
 
 SOURCES += [
+    "TBShareEmlBuilder.mm",
     "TBShareViewController.mm",
 ]
 
@@ -46,3 +47,6 @@ MacOSBundle(
     info_plist="!Info.plist",
     binaries=[(f"!/{FINAL_TARGET}/ThunderbirdShare", "ThunderbirdShare")],
 )
+
+# Standalone unit-test program (mach gtest is unusable in TB builds).
+DIRS += ["test"]
