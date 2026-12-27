@@ -46,6 +46,9 @@
 @APPNAME@/Contents/Frameworks
 @APPNAME@/Contents/PkgInfo
 @APPNAME@/Contents/Library/Spotlight/thunderbird.mdimporter/
+#ifndef MOZ_ARTIFACT_BUILDS
+@APPNAME@/Contents/PlugIns/ThunderbirdShare.appex/
+#endif
 @RESPATH@/thunderbird.icns
 @RESPATH@/@LPROJ_ROOT@.lproj/*
 #endif

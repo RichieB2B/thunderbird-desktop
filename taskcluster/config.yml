@@ -368,6 +368,13 @@ mac-signing:
                 - deep: false
                   runtime: true
                   force: true
+                  entitlements: public/build/security/thunderbirdshare.xml
+                  globs:
+                      - "/Contents/PlugIns/ThunderbirdShare.appex"
+
+                - deep: false
+                  runtime: true
+                  force: true
                   # These files are signed without entitlements
                   globs:
                       - "/Contents/MacOS/crashhelper"
@@ -422,6 +429,13 @@ mac-signing:
                   entitlements: public/build/security/security-module-helper.xml
                   globs:
                       - "/Contents/MacOS/security-module-helper.app"
+
+                - deep: false
+                  runtime: true
+                  force: true
+                  entitlements: public/build/security/thunderbirdshare.xml
+                  globs:
+                      - "/Contents/PlugIns/ThunderbirdShare.appex"
 
                 - deep: false
                   runtime: true

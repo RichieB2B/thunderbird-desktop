@@ -1,0 +1,27 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+# The program binary lands at $(FINAL_TARGET)/ThunderbirdShareTests
+FINAL_TARGET = "dist/package"
+
+Program("ThunderbirdShareTests")
+
+# NOTE: SOURCES is strictly sorted; ../ entries sort before same-directory names.
+SOURCES += [
+    "../TBShareEmlBuilder.mm",
+    "../TBShareItemCollector.mm",
+    "TBShareTestMain.mm",
+    "TestEmlBuilder.mm",
+    "TestTBShareItemCollector.mm",
+]
+
+LOCAL_INCLUDES += [".."]
+
+# ARC for the same reason as the parent directory (block lifetimes).
+CMMFLAGS += ["-fobjc-arc"]
+
+OS_LIBS += [
+    "-framework AppKit",
+    "-framework Foundation",
+]

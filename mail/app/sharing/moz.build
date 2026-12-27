@@ -1,0 +1,63 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+# Artifact builds compile nothing and fetch prebuilt binaries instead, so the
+# extension is consistently omitted there (assembly, repack copy, and
+# packaging are gated to match — see comm/mail/app/Makefile.in and
+# comm/mail/installer/package-manifest.in). This mirrors the existing gap for
+# non-artifact-covered helper binaries in artifact builds.
+if not CONFIG["MOZ_ARTIFACT_BUILDS"]:
+    # Build the extension binary outside dist/bin (Resources-leak) and outside
+    # the final appex (bundle assembly copies binaries in), mirroring the
+    # mdimporter FINAL_TARGET pattern.
+    FINAL_TARGET = "dist/package/ThunderbirdShare-bin"
+
+    Program("ThunderbirdShare")
+
+    SOURCES += [
+        "TBShareEmlBuilder.mm",
+        "TBShareItemCollector.mm",
+        "TBShareViewController.mm",
+    ]
+
+    # App extensions enter through Foundation's _NSExtensionMain, not a main(),
+    # and must compile against the extension-safe API surface.
+    LDFLAGS += ["-Wl,-e,_NSExtensionMain"]
+    CMMFLAGS += ["-fapplication-extension"]
+    # The tree compiles ObjC without ARC by default; these TUs are
+    # self-contained and rely on ARC for block/__block object lifetimes
+    # (precedent: toolkit/mozapps/dmgInstallHelper/moz.build).
+    CMMFLAGS += ["-fobjc-arc"]
+
+    OS_LIBS += [
+        "-framework AppKit",
+        "-framework Foundation",
+    ]
+
+    # Host display name, following comm/mail/app/Makefile.in's MAC_APP_NAME rule.
+    _macos_display_name = CONFIG["MOZ_APP_DISPLAYNAME"]
+    if CONFIG["MOZ_DEBUG"]:
+        _macos_display_name += "Debug"
+
+    GeneratedFile(
+        "Info.plist",
+        script="/python/mozbuild/mozbuild/action/preprocessor.py",
+        entry_point="generate",
+        inputs=["Info.plist.in"],
+        flags=[
+            "-Fsubstitution",
+            f"-DMOZ_MACBUNDLE_ID={CONFIG['MOZ_MACBUNDLE_ID']}",
+            f"-DMAC_APP_NAME={_macos_display_name}",
+            f"-DAPP_VERSION={CONFIG['MOZ_APP_VERSION']}",
+        ],
+    )
+
+    MacOSBundle(
+        "!/dist/package/ThunderbirdShare.appex",
+        info_plist="!Info.plist",
+        binaries=[(f"!/{FINAL_TARGET}/ThunderbirdShare", "ThunderbirdShare")],
+    )
+
+    # Standalone unit-test program (mach gtest is unusable in TB builds).
+    DIRS += ["test"]
