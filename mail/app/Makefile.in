@@ -126,6 +126,10 @@ tools repackage:: $(DIST)/bin/$(MOZ_APP_NAME) $(objdir)/macbuild/Contents/MacOS-
 	rsync -aL $(DIST)/bin/$(MOZ_APP_NAME) '$(dist_dest)/Contents/MacOS'
 	$(MKDIR) -p '$(dist_dest)/Contents/Library/Spotlight'
 	rsync -a --copy-unsafe-links $(DIST)/package/thunderbird.mdimporter '$(dist_dest)/Contents/Library/Spotlight'
+	$(MKDIR) -p '$(dist_dest)/Contents/PlugIns'
+	rsync -a --copy-unsafe-links $(DIST)/package/ThunderbirdShare.appex '$(dist_dest)/Contents/PlugIns'
+	# Match the host's daily-changing bundle version (macversion.py).
+	$(PYTHON3) $(srcdir)/sharing/update_extension_version.py --version '$(MAC_BUNDLE_VERSION)' '$(dist_dest)/Contents/PlugIns/ThunderbirdShare.appex/Contents/Info.plist'
 	cp -RL $(topsrcdir)/$(MOZ_BRANDING_DIRECTORY)/thunderbird.icns '$(dist_dest)/Contents/Resources/thunderbird.icns'
 	$(MKDIR) -p '$(dist_dest)/Contents/Library/LaunchServices'
 ifdef MOZ_UPDATER
