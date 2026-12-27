@@ -21,6 +21,9 @@ task-defaults:
             - name: public/build/security/security-module-helper.xml
               path: checkouts/gecko/comm/build/macosx/hardenedruntime/v2/{entitlement_directory}/security-module-helper.xml
               type: file
+            - name: public/build/security/thunderbirdshare.xml
+              path: checkouts/gecko/comm/build/macosx/hardenedruntime/v2/{entitlement_directory}/thunderbirdshare.xml
+              type: file
     run:
         using: mozharness
         comm-checkout: true
